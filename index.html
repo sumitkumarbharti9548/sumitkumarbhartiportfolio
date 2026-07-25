@@ -131,6 +131,16 @@
       max-width: 1100px;
       margin: auto;
       width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 3rem;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      flex: 1 1 480px;
+      min-width: 0;
     }
 
     .hero-badge {
@@ -240,6 +250,126 @@
       color: var(--text-dim);
       letter-spacing: 0.05em;
       text-transform: uppercase;
+    }
+
+    /* ─── HERO PHOTO ─── */
+    .hero-photo {
+      position: relative;
+      flex: 0 0 auto;
+      width: 300px;
+      max-width: 100%;
+      animation: fadeUp 0.6s 0.15s ease both, photoFloat 5s 1s ease-in-out infinite;
+    }
+
+    @keyframes photoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+
+    .hero-photo-glow {
+      position: absolute;
+      inset: -20px;
+      background: radial-gradient(circle, rgba(0,229,255,0.22), transparent 70%);
+      filter: blur(24px);
+      z-index: 0;
+      animation: photoPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes photoPulse {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    .photo-frame {
+      position: relative;
+      z-index: 1;
+      background: var(--panel);
+      border: 1px solid rgba(0,229,255,0.35);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(0,229,255,0.08), 0 20px 50px rgba(0,0,0,0.55);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .photo-frame:hover {
+      box-shadow: 0 0 30px rgba(0,229,255,0.35), 0 20px 50px rgba(0,0,0,0.55);
+    }
+
+    .photo-topbar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      background: #0a0f14;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .photo-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+    .photo-dot.red { background: #ff5f56; }
+    .photo-dot.yellow { background: #ffbd2e; }
+    .photo-dot.green { background: #27c93f; }
+
+    .photo-label {
+      margin-left: 6px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+
+    .photo-body {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+
+    .photo-body img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(10%) contrast(1.05);
+    }
+
+    .photo-scan {
+      position: absolute;
+      left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.7;
+      animation: photoScan 3.5s linear infinite;
+    }
+
+    @keyframes photoScan {
+      0% { top: 0%; }
+      100% { top: 100%; }
+    }
+
+    .photo-tag {
+      position: absolute;
+      z-index: 2;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--accent);
+      border: 1px solid rgba(0,229,255,0.4);
+      background: rgba(13,20,32,0.9);
+      padding: 3px 8px;
+      border-radius: 4px;
+      white-space: nowrap;
+    }
+
+    .photo-tag-top { top: -12px; right: 16px; }
+    .photo-tag-bottom { bottom: -12px; left: 16px; }
+
+    @media (max-width: 900px) {
+      .hero-inner { justify-content: center; text-align: center; }
+      .hero-cta, .hero-stats { justify-content: center; }
+      .hero-photo { order: -1; width: 240px; margin-bottom: 1rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-photo, .hero-photo-glow, .photo-scan { animation: none; }
     }
 
     /* ─── SECTION STYLES ─── */
@@ -1013,6 +1143,7 @@
       width: 0%;
       transition: width 1.2s 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
+    
 
     /* ─── RESPONSIVE ─── */
     @media (max-width: 768px) {
@@ -1047,35 +1178,55 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="hero-inner">
-    <div class="hero-badge">// BTech CS Student &amp; Aspiring Developer</div>
-    <h1 class="hero-name">
-      Sumit Kumar
-      <span class="accent-line">Bharti.</span>
-    </h1>
-    <p class="hero-tagline">
-      &gt; Building digital experiences with Java, JavaScript &amp; Web Dev<span class="cursor"></span>
-    </p>
-    <div class="hero-cta">
-      <a href="#projects" class="btn btn-primary">⚡ View Projects</a>
-      <a href="mailto:Sumitkumar954821@gmail.com" class="btn btn-outline">✉ Contact Me</a>
+    <div class="hero-text">
+      <div class="hero-badge">// BTech CS Student &amp; Aspiring Developer</div>
+      <h1 class="hero-name">
+        Sumit Kumar
+        <span class="accent-line">Bharti.</span>
+      </h1>
+      <p class="hero-tagline">
+        &gt; Building digital experiences with Java, JavaScript &amp; Web Dev<span class="cursor"></span>
+      </p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary">⚡ View Projects</a>
+        <a href="mailto:Sumitkumar954821@gmail.com" class="btn btn-outline">✉ Contact Me</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-num">4+</span>
+          <span class="stat-label">Projects Built</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">3+</span>
+          <span class="stat-label">Languages</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">2027</span>
+          <span class="stat-label">Graduation Year</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Curiosity</span>
+        </div>
+      </div>
     </div>
-    <div class="hero-stats">
-      <div class="stat-item">
-        <span class="stat-num">4+</span>
-        <span class="stat-label">Projects Built</span>
+
+    <div class="hero-photo" id="heroPhoto">
+      <div class="hero-photo-glow"></div>
+      <div class="photo-frame">
+        <div class="photo-topbar">
+          <span class="photo-dot red"></span>
+          <span class="photo-dot yellow"></span>
+          <span class="photo-dot green"></span>
+          <span class="photo-label">portrait.jpg</span>
+        </div>
+        <div class="photo-body">
+          <img src="IMG-20250329-WA0008.jpg" alt="Sumit Kumar Bharti" />
+          <div class="photo-scan"></div>
+        </div>
       </div>
-      <div class="stat-item">
-        <span class="stat-num">3+</span>
-        <span class="stat-label">Languages</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">2027</span>
-        <span class="stat-label">Graduation Year</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-num">∞</span>
-        <span class="stat-label">Curiosity</span>
-      </div>
+      <span class="photo-tag photo-tag-top">&lt;dev/&gt;</span>
+      <span class="photo-tag photo-tag-bottom">01001</span>
     </div>
   </div>
 </section>
@@ -1825,6 +1976,21 @@
   });
 
   termInput.focus();
+
+  /* ─── PHOTO TILT (mouse-follow, desktop only) ─── */
+  const heroPhoto = document.getElementById('heroPhoto');
+  if (heroPhoto && window.matchMedia('(hover: hover)').matches) {
+    const frame = heroPhoto.querySelector('.photo-frame');
+    heroPhoto.addEventListener('mousemove', (e) => {
+      const rect = heroPhoto.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      frame.style.transform = `rotateY(${x * 8}deg) rotateX(${-y * 8}deg)`;
+    });
+    heroPhoto.addEventListener('mouseleave', () => {
+      frame.style.transform = 'rotateY(0deg) rotateX(0deg)';
+    });
+  }
 
   /* ─── CONTACT FORM → mailto ─── */
   function submitForm() {
